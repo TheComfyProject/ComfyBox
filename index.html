@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ComfyBox: Send files browser to browser | TheComfyProject</title>
+<meta name="description" content="ComfyBox sends files directly between browsers, peer to peer, in a single HTML file. Share a 6-character code, approve the connection, approve each file.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M32 12 52 22v20L32 52 12 42V22z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M12 22l20 10 20-10M32 32v20' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #f8fafc; color: #334155; line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; text-align: center; }
+  .badge {
+    display: inline-block; padding: .25rem .8rem; border: 1px solid #bfdbfe; border-radius: 99px;
+    color: #2563eb; background: #eff6ff; font-size: .85rem; letter-spacing: .04em;
+  }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 1rem 0 .4rem; color: #0f172a; }
+  .tagline { font-size: 1.25rem; color: #334155; margin: 0 0 .6rem; }
+  .sub { max-width: 640px; margin: 0 auto 2rem; color: #64748b; }
+  .actions { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.8rem; }
+  .btn {
+    display: inline-block; padding: .8rem 1.9rem; border-radius: 10px; font-weight: 700;
+    text-decoration: none; font-size: 1.05rem;
+  }
+  .btn.primary { background: #2563eb; color: #fff; }
+  .btn.primary:hover { background: #1d4ed8; }
+  .btn.ghost { border: 1px solid #cbd5e1; color: #334155; background: #fff; }
+  .btn.ghost:hover { border-color: #93c5fd; color: #2563eb; }
+  .shot {
+    width: 100%; height: auto; border-radius: 14px; border: 1px solid #e2e8f0;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, .16);
+  }
+  .features {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem; margin-top: 3rem; text-align: left;
+  }
+  .feature { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem 1.3rem; }
+  .feature h3 { margin: 0 0 .4rem; color: #0f172a; font-size: 1.05rem; }
+  .feature p { margin: 0; color: #64748b; font-size: .95rem; }
+  footer { margin-top: 3.5rem; color: #94a3b8; font-size: .9rem; }
+  footer a { color: #64748b; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">v1.0 · TheComfyProject</span>
+    <h1>ComfyBox</h1>
+    <p class="tagline">Send files browser to browser.</p>
+    <p class="sub">Share a 6-character box code, approve the connection, approve each file, and the data travels peer to peer over WebRTC. One self-contained HTML file, no account, and no upload server holding your files.</p>
+    <div class="actions">
+      <a class="btn primary" href="ComfyBox.html">Open ComfyBox</a>
+      <a class="btn ghost" href="https://github.com/TheComfyProject/ComfyBox">View on GitHub</a>
+    </div>
+    <img class="shot" src="docs/screenshots/comfybox.png" alt="ComfyBox showing a connected peer, completed transfers, and the received files vault" />
+    <section class="features">
+      <div class="feature">
+        <h3>Approval first</h3>
+        <p>Knowing your code only lets someone ask to connect. Nothing is received until you accept the connection, and then accept each file.</p>
+      </div>
+      <div class="feature">
+        <h3>Direct transfer</h3>
+        <p>Files move in 160 KB chunks over an encrypted WebRTC data channel, with progress, speed, and a live throughput graph. Up to 2 GB per file.</p>
+      </div>
+      <div class="feature">
+        <h3>Received files vault</h3>
+        <p>Received files are saved in your browser's IndexedDB storage, so they are still there to download after a reload.</p>
+      </div>
+      <div class="feature">
+        <h3>Honest limits</h3>
+        <p>Peer discovery uses the public PeerJS signaling server and Google STUN, and there is no TURN relay, so some strict networks may not connect.</p>
+      </div>
+    </section>
+    <footer>
+      ComfyBox v1.0 · MIT License · Part of <a href="https://github.com/TheComfyProject">TheComfyProject</a>
+    </footer>
+  </main>
+</body>
+</html>
